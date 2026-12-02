@@ -342,8 +342,14 @@ function renderClock(now) {
       }
     }
     svg.append(svgEl('g',{id:'meridiem',transform:`translate(${x+5} 49) scale(.48)`}))
-    x+=71
-    svg.setAttribute('viewBox',`0 0 ${x} 98`)
+    // Center the numeric digit cells, not their appended AM/PM label.
+    // Reserve the corresponding space on the left to keep the full SVG
+    // visible at narrow widths. The nominal digit envelope stays stable
+    // as individual digits change.
+    const timeRight = x - 71.5 + 56
+    const fullRight = x + 71
+    const left = timeRight - fullRight
+    svg.setAttribute('viewBox', `${left} 0 ${fullRight-left} 98`)
     layoutKey=key;lastTime=''
   }
   if(lastTime!==text+meridiem) {
