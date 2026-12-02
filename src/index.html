@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Sleep Machine</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23000'/%3E%3Ccircle cx='32' cy='32' r='23' fill='none' stroke='%235ab753' stroke-width='4'/%3E%3Cpath d='M32 16v16l12 7' fill='none' stroke='%235ab753' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+@@STYLE@@</style>
+</head>
+<body>
+<nav class="toolbar" aria-label="Sleep Machine controls">
+  <button id="setAlarm" class="icon-btn alarm-control" type="button" title="Set alarm" aria-label="Set alarm" aria-haspopup="dialog" aria-controls="alarmDialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 8v5l3 2M3 4l3-2m15 2-3-2M6 20l-2 2m14-2 2 2"/></svg></button>
+  <button id="sleepControl" class="icon-btn sleep-control" type="button" title="Sleep sound" aria-label="Sleep sound" aria-expanded="false" aria-controls="sleepPanel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3zM15 9a4 4 0 0 1 0 6m2.5-9a8 8 0 0 1 0 12"/></svg></button>
+  <button id="smaller" class="icon-btn" type="button" title="Smaller clock (−)" aria-label="Smaller clock"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M7.5 12h9"/></svg></button>
+  <button id="larger" class="icon-btn" type="button" title="Larger clock (+)" aria-label="Larger clock"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M7.5 12h9m-4.5-4.5v9"/></svg></button>
+  <a id="download" class="icon-btn" href="./index.html" download="Sleep Machine.html" title="Download Sleep Machine" aria-label="Download Sleep Machine"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg></a>
+  <button id="blackout" class="icon-btn" type="button" title="Hide clock (B)" aria-label="Hide clock" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path id="blackoutSlash" d="M3 3l18 18" visibility="hidden"/></svg></button>
+  <button id="fullscreen" class="icon-btn" type="button" title="Fullscreen (F)" aria-label="Enter fullscreen"><svg id="fullscreenIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m6 0h6v-6"/></svg></button>
+</nav>
+<div id="fullscreenNotice" role="status" hidden></div>
+<section id="sleepPanel" class="sleep-panel" aria-label="Sleep sound" hidden>
+  <div class="sleep-head"><span>Sleep Sound</span><button id="sleepPlay" class="btn small" type="button" aria-pressed="false">Play</button></div>
+  <label class="field-label" for="sleepVolume">Volume</label>
+  <div class="volume-row"><input id="sleepVolume" type="range" min="0" max="200" value="35" step="1" title="Sleep sound volume (above 100% adds boost)"><output id="sleepVolumeValue" for="sleepVolume">35%</output></div>
+  <p class="sleep-status" id="sleepStatus" role="status" hidden></p>
+</section>
+<main class="stage">
+  <section class="clock-face" aria-label="Local clock">
+    <svg id="clock" viewBox="0 0 400 100" role="img" aria-label="Local time"></svg>
+    <svg id="date" class="date" role="img" aria-label="Date" viewBox="0 0 400 60"></svg>
+  </section>
+  <section class="alarm-area" aria-label="Alarm clock">
+    <div class="alarm-card" id="alarmCard" hidden>
+      <div class="alarm-label" id="alarmLabel"></div>
+      <div class="alarm-time"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 8v5l3 2M3 4l3-2m15 2-3-2M6 20l-2 2m14-2 2 2"/></svg><span id="alarmTime"></span></div>
+      <div class="remaining"><span id="remainingLabel">Time remaining</span><strong id="remaining"></strong></div>
+      <div class="actions">
+        <button id="editAlarm" class="btn small" type="button">Edit</button>
+        <button id="snooze" class="btn small" type="button" hidden>Snooze 5 min</button>
+        <button id="enableSound" class="btn small" type="button" hidden>Enable sound</button>
+        <button id="stopAlarm" class="btn danger small" type="button">Stop Alarm</button>
+      </div>
+      <p id="soundNote" class="sound-note" hidden>Click Enable sound after reopening the file. Keep the computer awake and this tab open.</p>
+    </div>
+    <p id="storageWarning" class="storage-warning" hidden>Browser storage is unavailable for this file. The clock works, but alarms and preferences may not survive a reload.</p>
+  </section>
+</main>
+<footer class="footer"><span>SLEEP MACHINE</span><span class="keys">F · Fullscreen &nbsp; + / − · Size</span></footer>
+<dialog id="alarmDialog" aria-labelledby="dialogTitle">
+  <div id="alarmForm">
+    <header class="dialog-head"><h1 id="dialogTitle">Set Alarm</h1><button id="closeDialog" type="button" class="icon-btn" aria-label="Close alarm dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header>
+    <div class="dialog-body">
+      <div class="time-fields">
+        <div class="field"><label for="hour">Hours</label><div class="step-field"><button class="step" type="button" data-step="hour" data-delta="-1" aria-label="Previous hour">‹</button><select id="hour"></select><button class="step" type="button" data-step="hour" data-delta="1" aria-label="Next hour">›</button></div></div>
+        <div class="field"><label for="minute">Minutes</label><div class="step-field"><button class="step" type="button" data-step="minute" data-delta="-1" aria-label="Previous minute">‹</button><select id="minute"></select><button class="step" type="button" data-step="minute" data-delta="1" aria-label="Next minute">›</button></div></div>
+      </div>
+      <div class="next-alarm" id="nextAlarm"></div>
+      <div class="field"><label for="sound">Sound</label><div class="sound-row"><select id="sound"><option value="piano">Piano</option><option value="chime">Chime</option><option value="beep">Digital beep</option></select><button id="testSound" class="btn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 12 7-12 7z"/></svg><span id="testLabel">Test</span></button></div></div>
+      <div class="field"><label for="volume">Volume</label><div class="volume-row"><input id="volume" type="range" min="10" max="100" value="80" step="5"><output id="volumeValue" for="volume">80%</output></div><label class="checkbox-line"><input id="repeat" type="checkbox" checked>Repeat sound until stopped</label></div>
+      <div class="title-fields">
+        <div class="field"><label for="alarmTitle">Title</label><input type="text" id="alarmTitle" maxlength="80" autocomplete="off" placeholder="Alarm" value="Alarm"></div>
+        <div class="field"><label for="snoozeMinutes">Snooze (min)</label><input id="snoozeMinutes" type="number" min="1" max="60" step="1" value="5" inputmode="numeric"></div>
+      </div>
+      <div class="field" id="recentField" hidden><span class="field-label">Recently used</span><div class="recent-row" id="recent"></div></div>
+    </div>
+    <footer class="dialog-foot"><span id="testStatus" class="test-status" aria-live="polite"></span><button class="btn" type="button" id="cancelAlarm">Cancel</button><button class="btn primary" type="button" id="startAlarm">Start</button></footer>
+  </div>
+</dialog>
+<div id="announcer" class="sr-only" role="status" aria-live="polite"></div>
+<script id="sleepAsset" type="application/octet-stream">@@SLEEP_AUDIO@@</script>
+<script>
+@@SCRIPT@@</script>
+</body>
+</html>
