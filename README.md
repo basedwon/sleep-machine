@@ -19,6 +19,8 @@ Keep the computer awake and the browser tab open. Browser audio policies can req
 
 ## Offline use
 
+On supported browsers, the hosted app caches its complete current release on the first successful online visit. You can reopen it offline once that cache is installed, or install Sleep Machine using your browser’s app installation / Add to Home Screen command when available. Updates install without reloading an active clock. Browser cache eviction or clearing site data can remove offline access.
+
 Download the page using its download icon, or save the supplied index.html and open it directly. No installation or build is required. The entire clock, interface and audio are contained in that one file.
 
 ## License and audio

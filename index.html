@@ -770,6 +770,25 @@ document.addEventListener('keydown',event=>{
 renderSleep()
 
 applyBlackout();updateDisplay();tick();wakeControls()
+
+// Only the hosted page uses PWA files. The downloaded HTML needs none.
+async function registerOffline() {
+  const url = new URL(window.location.href)
+  if (!window.isSecureContext || !['https:', 'http:'].includes(url.protocol) ||
+      typeof navigator === 'undefined' || !('serviceWorker' in navigator)) return
+  const manifest = document.createElement('link')
+  manifest.rel = 'manifest'
+  manifest.href = './manifest.webmanifest'
+  document.head.append(manifest)
+  try {
+    await navigator.serviceWorker.register('./sw.js', {
+      updateViaCache: 'none',
+    })
+  } catch (_) {
+    // Normal clock and download remain usable without service workers.
+  }
+}
+registerOffline()
 </script>
 </body>
 </html>

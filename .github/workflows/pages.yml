@@ -33,7 +33,7 @@ jobs:
         run: |
           test -s index.html
           mkdir site
-          cp index.html site/index.html
+          cp index.html sw.js manifest.webmanifest icon-192.png icon-512.png site/
       - name: Upload site
         uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b
         with:
