@@ -17,17 +17,10 @@ Click the speaker to start the sleep sound. Click the alarm icon to set or edit 
 
 Keep the computer awake and the browser tab open. Browser audio policies can require a click after reopening, and a local HTML file may have its own storage namespace. Browser suspension, computer sleep, a closed tab or loss of power can prevent alarms. This is not a safety-critical alarm. Volume boost can change sound dynamics; keep listening levels comfortable.
 
-## Build from source
+## Offline use
 
-Requires Node.js 16 or later, with no dependencies or installation.
-
-```sh
-node scripts/build.js
-node scripts/check.js
-```
-
-Open `dist/index.html`. It contains all code, styles and audio. The download icon saves that same document without a second embedded copy or a separate download asset. GitHub Pages is deployed manually from this build.
+Download the page using its download icon, or save the supplied index.html and open it directly. No installation or build is required. The entire clock, interface and audio are contained in that one file.
 
 ## License and audio
 
-Software and original synthesized alarm sounds: MIT (see LICENSE). The bundled sleep-sound excerpt was provided by the project owner for this release; the provenance of the underlying recording has not been independently verified. The software license does not assert rights in third-party recordings. No original hour-long WAV or personal file paths are included.
+Software and original synthesized alarm sounds: MIT (see LICENSE). The sleep-sound excerpt is a remix containing third-party recordings; redistribution rights have not been verified. The software license does not grant rights to that audio. No original hour-long WAV or personal file paths are included.
